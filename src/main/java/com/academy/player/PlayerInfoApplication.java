@@ -82,7 +82,8 @@ public class PlayerInfoApplication extends Application {
                 .addAll(idColumn, firstNameColumn, lastNameColumn, sportColumn, yearsColumn, vegetarianColumn, colorColumn);
 
         // Ovo je veza sa podacima ?
-        playerTableView.setItems(loadPlayers());
+        ObservableList<PlayerInfo> playerInfoObservableList = loadPlayers();
+        playerTableView.setItems(playerInfoObservableList);
 
         VBox root = new VBox();
         root.setPadding(new Insets(15));

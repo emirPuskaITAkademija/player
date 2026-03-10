@@ -71,7 +71,8 @@ public class PlayerInfoEditDialog extends Stage {
         gridPane.addRow(rowIndex++, new Label("Color:"), colorPicker);
 
         rowIndex++;
-        HBox buttonBox = new HBox(10, saveButton, cancelButton);
+        HBox buttonBox = new HBox(10);
+        buttonBox.getChildren().addAll(saveButton, cancelButton);
         buttonBox.setAlignment(Pos.CENTER_RIGHT);
         gridPane.add(buttonBox, 0, rowIndex, 2, 1);
 
