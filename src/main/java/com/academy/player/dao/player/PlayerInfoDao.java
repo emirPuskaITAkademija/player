@@ -20,7 +20,7 @@ public class PlayerInfoDao implements Dao<PlayerInfo> {
                 """;
         ConnectionPool connectionPool = ConnectionPool.instance();
         Connection connection = connectionPool.getConnection();
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlStatement)) {
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlStatement, Statement.RETURN_GENERATED_KEYS)) {
             preparedStatement.setString(1, playerInfo.getFirstName());
             preparedStatement.setString(2, playerInfo.getLastName());
             preparedStatement.setString(3, playerInfo.getSport());
@@ -28,7 +28,16 @@ public class PlayerInfoDao implements Dao<PlayerInfo> {
             preparedStatement.setBoolean(5, playerInfo.isVegetarian());
             String hexColor = ColorUtil.colorToString(playerInfo.getColor());
             preparedStatement.setString(6, hexColor);
-            preparedStatement.execute();
+            int numberOfRowsAffected = preparedStatement.executeUpdate();
+            if (numberOfRowsAffected == 0) {
+                return false;
+            }
+            try (ResultSet generatedKeys = preparedStatement.getGeneratedKeys()) {
+                if (generatedKeys.next()) {
+                    int generatedId = generatedKeys.getInt(1);
+                    playerInfo.setId(generatedId);
+                }
+            }
         } catch (SQLException e) {
             System.err.println(e.getMessage());
             return false;

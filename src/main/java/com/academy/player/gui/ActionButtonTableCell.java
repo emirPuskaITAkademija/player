@@ -45,9 +45,9 @@ public class ActionButtonTableCell extends TableCell<PlayerInfo, Integer> {
     }
 
     @Override
-    protected void updateItem(Integer item, boolean empty) {
-        super.updateItem(item, empty);
-        if (empty || item == null) {
+    protected void updateItem(Integer id, boolean empty) {
+        super.updateItem(id, empty);
+        if (empty || id == null) {
             setGraphic(null);
         } else {
             setGraphic(hBox);

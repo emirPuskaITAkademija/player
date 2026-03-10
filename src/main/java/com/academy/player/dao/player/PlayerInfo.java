@@ -5,6 +5,17 @@ import javafx.scene.paint.Color;
 import java.io.Serializable;
 import java.util.Objects;
 //klasa PlayerInfo u Java App predstavlja tabelu player_info iz MySQL Baze
+
+/**
+ * 1/1 -> MySQL DB player_info <-> PlayerInfo klasom u APP
+ *
+ * TABELA - struktura player_info(id, first_name, last_name..)
+ * KLASA - struktura  PlayerInfo(id , firstName, lastName, ..)
+ * <p>
+ *      Podaci nisu sačuvani u TABELI - nego u REDOVIMA
+ *      Podaci nisu učitani u KLASU - nego u OBJEKTE/INSTANCE kreirane po šablonu klase
+ * </p>
+ */
 public class PlayerInfo implements Serializable {
     private Integer id;
     private String firstName;
